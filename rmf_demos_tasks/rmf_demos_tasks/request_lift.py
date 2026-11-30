@@ -13,66 +13,84 @@
 # limitations under the License.
 """Request a lift to move somewhere."""
 
+import argparse
 import sys
 from time import sleep
 import uuid
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 
 from rmf_lift_msgs.msg import LiftRequest
 
 
-def print_instructions():
-    """Print instructions."""
-    print(
-        'Invalid number of arguments, please pass in lift_name, desired ',
-        'level and door state after the script in that order, only supports',
-        "'open' or 'closed'.",
-    )
-    print(
-        'For example:\n',
-        '  request_lift Lift1 L1 open\n',
-        '  request_lift Lift2 L3 closed',
-    )
-
-
 def main(argv=sys.argv):
     """Request a lift to move somewhere."""
-    rclpy.init(args=argv)
+    args_without_ros = rclpy.utilities.remove_ros_args(argv)
 
-    if len(argv) != 4:
-        print_instructions()
-        return 1
+    parser = argparse.ArgumentParser(
+        prog='request_lift',
+        description=(
+            'Request a lift to move to a destination floor and set its '
+            'door state.'
+        ),
+        epilog=(
+            'Examples:\n'
+            '  request_lift Lift1 L1 open\n'
+            '  request_lift Lift2 L3 closed'
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        'lift_name',
+        type=str,
+        help='Name of the lift (e.g. Lift1)',
+    )
+    parser.add_argument(
+        'destination_floor',
+        type=str,
+        help='Desired destination floor (e.g. L1)',
+    )
+    parser.add_argument(
+        'door_state',
+        choices=['open', 'closed'],
+        help="Desired door state: 'open' or 'closed'",
+    )
+
+    args = parser.parse_args(args_without_ros[1:])
 
     request = LiftRequest()
-
-    request.lift_name = argv[1]
-    request.destination_floor = argv[2]
+    request.lift_name = args.lift_name
+    request.destination_floor = args.destination_floor
     request.session_id = 'lift_request#' + str(uuid.uuid1())
 
-    if argv[3] == 'open':
-        request.door_state = 2
-    elif argv[3] == 'closed':
-        request.door_state = 0
+    if args.door_state == 'open':
+        request.door_state = LiftRequest.DOOR_OPEN
     else:
-        print_instructions()
-        return 1
+        request.door_state = LiftRequest.DOOR_CLOSED
 
+    rclpy.init(args=argv)
     node = rclpy.create_node('lift_request_publisher')
-    publisher = node.create_publisher(LiftRequest, '/lift_requests', 10)
+    try:
+        publisher = node.create_publisher(LiftRequest, '/lift_requests', 10)
+        for _ in range(5):
+            publisher.publish(request)
+            sleep(0.5)
 
-    for _ in range(5):
-        publisher.publish(request)
-        sleep(0.5)
+        print(
+            f'Sent 5 messages at 2 Hz requesting lift: {args.lift_name}, '
+            f'to floor: {args.destination_floor}, '
+            f'with door: {args.door_state}.'
+        )
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
 
-    rclpy.shutdown()
-
-    print(
-        f'Sent 5 messages at 2 Hz requesting lift: {argv[1]}, ',
-        f'to floor: {argv[2]}, ',
-        f'with door: {argv[3]}.',
-    )
+    return 0
 
 
 if __name__ == '__main__':
-    main(sys.argv)
+    sys.exit(main(sys.argv))
