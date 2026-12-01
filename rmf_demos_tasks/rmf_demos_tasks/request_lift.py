@@ -19,6 +19,7 @@ from time import sleep
 import uuid
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 
 from rmf_lift_msgs.msg import LiftRequest
 
@@ -105,20 +106,25 @@ def main(argv=sys.argv):
 
     rclpy.init(args=argv)
     node = rclpy.create_node('lift_request_publisher')
-    publisher = node.create_publisher(LiftRequest, '/lift_requests', 10)
+    try:
+        publisher = node.create_publisher(LiftRequest, '/lift_requests', 10)
 
-    for _ in range(5):
-        publisher.publish(request)
-        sleep(0.5)
+        for _ in range(5):
+            publisher.publish(request)
+            sleep(0.5)
 
-    node.destroy_node()
-    rclpy.shutdown()
+        print(
+            f'Sent 5 messages at 2 Hz requesting lift: {lift_name}, '
+            f'to floor: {floor}, '
+            f'with door: {door}.'
+        )
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
 
-    print(
-        f'Sent 5 messages at 2 Hz requesting lift: {lift_name}, '
-        f'to floor: {floor}, '
-        f'with door: {door}.'
-    )
     return 0
 
 
