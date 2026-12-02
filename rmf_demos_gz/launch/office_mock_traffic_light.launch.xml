@@ -3,6 +3,7 @@
 <launch>
   <arg name="use_sim_time" default="true"/>
   <arg name="sim_update_rate" default='100'/>
+  <arg name="headless" default="false" description="do not launch rviz; launch gazebo in headless mode"/>
 
   <!-- Common launch -->
   <include file="$(find-pkg-share rmf_demos)/office_mock_traffic_light.launch.xml">
@@ -12,6 +13,8 @@
   <!-- Simulation launch -->
   <include file="$(find-pkg-share rmf_demos_gz)/simulation.launch.xml">
     <arg name="map_name" value="office" />
+    <arg name="sim_update_rate" value="$(var sim_update_rate)"/>
+    <arg name="headless" value="$(var headless)"/>
   </include>
 
 </launch>
