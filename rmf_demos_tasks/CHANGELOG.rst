@@ -2,8 +2,8 @@
 Changelog for package rmf_demos_tasks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.11.1 (2026-12-11)
+-------------------
 * fix(rmf_demos_tasks): modernize request_lift CLI with argparse, proper exit codes, and clean ROS shutdown (`#381 <https://github.com/open-rmf/rmf_demos/issues/381>`_)
 * fix(rmf_demos_tasks): improve get_robot_location CLI validation and lifecycle (`#405 <https://github.com/open-rmf/rmf_demos/issues/405>`_)
 * docs: add documentation for chart_lab world and dispatch_zone task (`#373 <https://github.com/open-rmf/rmf_demos/issues/373>`_)
