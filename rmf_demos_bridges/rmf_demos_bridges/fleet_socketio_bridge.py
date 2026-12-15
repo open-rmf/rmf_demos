@@ -28,6 +28,7 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 import rclpy.executors
 from rclpy.node import Node
+from rclpy.utilities import remove_ros_args
 from rmf_fleet_msgs.msg import RobotState
 from rosidl_runtime_py import message_to_ordereddict
 
@@ -210,7 +211,7 @@ class FleetSocketIOBridge(Node):
 
 
 def main(argv=sys.argv):
-    args_without_ros = rclpy.utilities.remove_ros_args(argv)
+    args_without_ros = remove_ros_args(argv)
     rclpy.init(args=argv)
     node = None
     try:
@@ -229,6 +230,10 @@ def main(argv=sys.argv):
     finally:
         if node is not None:
             node.get_logger().info('shutting down...')
+            node._finish_gc.trigger()
+            spin_thread = getattr(node, '_spin_thread', None)
+            if spin_thread is not None:
+                spin_thread.join()
             node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

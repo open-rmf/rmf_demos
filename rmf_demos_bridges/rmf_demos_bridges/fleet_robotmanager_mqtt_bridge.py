@@ -23,6 +23,7 @@ from pyproj import Transformer
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.utilities import remove_ros_args
 from rmf_fleet_msgs.msg import RobotState
 
 SUPPORTED_GPS_FRAMES = ['svy21']
@@ -189,7 +190,7 @@ class FleetRobotManagerMQTTBridge(Node):
 
 
 def main(argv=sys.argv):
-    args_without_ros = rclpy.utilities.remove_ros_args(argv)
+    args_without_ros = remove_ros_args(argv)
     rclpy.init(args=argv)
     node = None
     try:
