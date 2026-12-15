@@ -2,6 +2,9 @@
 Changelog for package rmf_demos_fleet_adapter
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.11.1 (2026-12-11)
+-------------------
+
 2.11.0 (2026-11-13)
 -------------------
 * feat(fleet_adapter): support dynamic port allocation via portpicker and cli override (`#369 <https://github.com/open-rmf/rmf_demos/issues/369>`_)
