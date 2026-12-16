@@ -153,16 +153,17 @@ def main(argv=sys.argv):
     """Dispatch a loop task."""
     args_without_ros = rclpy.utilities.remove_ros_args(argv)
     rclpy.init(args=argv)
-    task_requester = TaskRequester(args_without_ros)
+    task_requester = None
     rc = 1
     try:
+        task_requester = TaskRequester(args_without_ros)
         rc = task_requester.main()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
-        task_requester.node.destroy_node()
-        if rclpy.ok():
-            rclpy.shutdown()
+        if task_requester is not None:
+            task_requester.node.destroy_node()
+        rclpy.try_shutdown()
     return rc
 
 
