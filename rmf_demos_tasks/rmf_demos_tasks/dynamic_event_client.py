@@ -20,6 +20,7 @@ import sys
 import rclpy
 
 from rclpy.action import ActionClient
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import QoSDurabilityPolicy as Durability
 from rclpy.qos import QoSHistoryPolicy as History
@@ -33,7 +34,6 @@ from rmf_task_msgs.msg import DynamicEventStatus
 class DynamicEventActionClient(Node):
 
     def __init__(self, argv=sys.argv):
-        super().__init__('simple_action_client')
         parser = argparse.ArgumentParser()
         parser.add_argument(
             '-F',
@@ -142,6 +142,9 @@ class DynamicEventActionClient(Node):
                     'both a "category" and a "description" field.'
                 )
 
+        super().__init__('simple_action_client')
+        self.rc = 1
+
         action_topic = (
             f'rmf/dynamic_event/command/{self.args.fleet}/{self.args.robot}'
         )
@@ -235,18 +238,28 @@ class DynamicEventActionClient(Node):
     def get_result_callback(self, future):
         result = future.result().result
         self.get_logger().info(f'[id: "{result.id}"] {result.status}')
+        self.rc = 0
         rclpy.shutdown()
 
 
 def main(argv=sys.argv):
-    """Go to place."""
-    rclpy.init(args=sys.argv)
-    args_without_ros = rclpy.utilities.remove_ros_args(sys.argv)
-
-    task_requester = DynamicEventActionClient(args_without_ros)
-
-    rclpy.spin(task_requester)
+    """Send and monitor a dynamic event for a robot."""
+    args_without_ros = rclpy.utilities.remove_ros_args(argv)
+    rclpy.init(args=argv)
+    task_requester = None
+    rc = 1
+    try:
+        task_requester = DynamicEventActionClient(args_without_ros)
+        rclpy.spin(task_requester)
+        rc = task_requester.rc
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        if task_requester is not None:
+            task_requester.destroy_node()
+        rclpy.try_shutdown()
+    return rc
 
 
 if __name__ == '__main__':
-    main(sys.argv)
+    sys.exit(main(sys.argv))

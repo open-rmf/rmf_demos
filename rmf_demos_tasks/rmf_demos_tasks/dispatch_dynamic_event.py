@@ -46,7 +46,7 @@ class TaskRequester(task_api.TaskRequester):
             type=str,
             help=(
                 'File containing a json object containing at least '
-                '{{ "category": -, "description": - }}. The contents of this '
+                '{ "category": -, "description": - }. The contents of this '
                 'file will be used as the estimate of the dynamic event. This '
                 'cannot be used with --place.'
             ),
@@ -59,7 +59,7 @@ class TaskRequester(task_api.TaskRequester):
             help=(
                 'Add an action capability requirement for the selected fleet. '
                 'This takes the form of a file containing '
-                '{{ "category": -, "description": - }}, similar to --file. '
+                '{ "category": -, "description": - }, similar to --file. '
                 'The fleet must be able to execute the described event. More '
                 'than one file can be specified and each one will be required.'
             ),
