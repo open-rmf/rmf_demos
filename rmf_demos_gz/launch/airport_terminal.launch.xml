@@ -4,6 +4,7 @@
   <arg name="use_sim_time" default="true"/>
   <arg name="failover_mode" default="false"/>
   <arg name="sim_update_rate" default='100'/>
+  <arg name="headless" default="false" description="do not launch rviz; launch gazebo in headless mode"/>
 
   <!-- Common launch -->
   <include file="$(find-pkg-share rmf_demos)/airport_terminal.launch.xml">
@@ -15,6 +16,7 @@
   <include file="$(find-pkg-share rmf_demos_gz)/simulation.launch.xml">
     <arg name="map_name" value="airport_terminal" />
     <arg name="sim_update_rate" value="$(var sim_update_rate)"/>
+    <arg name="headless" value="$(var headless)"/>
   </include>
 
 </launch>
