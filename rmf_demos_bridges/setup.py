@@ -4,7 +4,7 @@ package_name = 'rmf_demos_bridges'
 
 setup(
     name=package_name,
-    version='2.11.0',
+    version='2.11.1',
     packages=[package_name],
     data_files=[
         (
@@ -17,19 +17,17 @@ setup(
     zip_safe=True,
     maintainer='Boon Han',
     maintainer_email='cnboonhan@openrobotics.org',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Nodes for bridging between different communication stacks',
+    license='Apache License 2.0',
     extras_require={
         'test': ['pytest'],
     },
     entry_points={
         'console_scripts': [
-            (
-                'fleet_socketio_bridge='
-                'rmf_demos_bridges.fleet_socketio_bridge:main',
-                'fleet_robotmanager_mqtt_bridge='
-                'rmf_demos_bridges.fleet_robotmanager_mqtt_bridge:main',
-            ),
+            'fleet_socketio_bridge='
+            'rmf_demos_bridges.fleet_socketio_bridge:main',
+            'fleet_robotmanager_mqtt_bridge='
+            'rmf_demos_bridges.fleet_robotmanager_mqtt_bridge:main',
         ],
     },
 )
