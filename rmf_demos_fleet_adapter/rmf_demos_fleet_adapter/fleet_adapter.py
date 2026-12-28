@@ -195,7 +195,13 @@ class RobotAdapter:
         self.name = name
         self.execution = None
         self.teleoperation = None
-        self.cmd_id = 0
+        # Start command IDs from the current time in milliseconds so that a
+        # restarted fleet adapter does not reuse IDs from its previous run.
+        # The fleet manager keeps the last completed ID across adapter
+        # restarts, and the robot ignores a path request with the same task
+        # ID as the one it is already following, so a reused ID makes the
+        # new command look completed before the robot moves.
+        self.cmd_id = time.time_ns() // 1_000_000
         self.update_handle = None
         self.configuration = configuration
         self.node = node
