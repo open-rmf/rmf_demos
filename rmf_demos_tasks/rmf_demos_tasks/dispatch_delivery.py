@@ -25,7 +25,11 @@ def payload_from_arg(sku_qty_arg, kind):
     if sku_qty_arg is None:
         return []
     sku_qty = sku_qty_arg.split(',')
-    assert len(sku_qty) == 2, f'please specify sku and qty for {kind} payload'
+    if len(sku_qty) != 2:
+        raise ValueError(
+            f'Invalid {kind} payload "{sku_qty_arg}": '
+            'expected "sku,quantity"'
+        )
     return [{'sku': sku_qty[0], 'quantity': int(sku_qty[1])}]
 
 

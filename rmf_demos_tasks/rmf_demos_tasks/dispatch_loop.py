@@ -19,6 +19,7 @@ import argparse
 import sys
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.parameter import Parameter
 
 from rmf_task_msgs.msg import Loop
@@ -150,15 +151,21 @@ class TaskRequester:
 
 def main(argv=sys.argv):
     """Dispatch a loop task."""
-    rclpy.init(args=sys.argv)
-    args_without_ros = rclpy.utilities.remove_ros_args(sys.argv)
-
-    task_requester = TaskRequester(args_without_ros)
-    rc = task_requester.main()
-    rclpy.shutdown()
-    if rc != 0:
-        sys.exit(rc)
+    args_without_ros = rclpy.utilities.remove_ros_args(argv)
+    rclpy.init(args=argv)
+    task_requester = None
+    rc = 1
+    try:
+        task_requester = TaskRequester(args_without_ros)
+        rc = task_requester.main()
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        if task_requester is not None:
+            task_requester.node.destroy_node()
+        rclpy.try_shutdown()
+    return rc
 
 
 if __name__ == '__main__':
-    main(sys.argv)
+    sys.exit(main(sys.argv))

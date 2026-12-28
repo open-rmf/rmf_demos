@@ -34,7 +34,7 @@ class TaskRequester(task_api.TaskRequester):
             type=str,
             help=(
                 'File containing a json object containing at least '
-                '{{ "category": -, "description": - }}. The contents of this '
+                '{ "category": -, "description": - }. The contents of this '
                 'file will be inserted into the request message.'
             ),
         )
