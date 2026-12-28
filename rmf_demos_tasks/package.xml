@@ -4,15 +4,17 @@
   <name>rmf_demos_tasks</name>
   <version>2.0.4</version>
   <description>A package containing scripts for demos</description>
-  <author email= "grey@openrobotics.org">Grey</author>
   <maintainer email="yadunund@openrobotics.org">Yadunund</maintainer>
   <maintainer email="marco@openrobotics.org">Marco A. Gutiérrez</maintainer>
   <license>Apache Licence 2.0</license>
+  <author email="grey@openrobotics.org">Grey</author>
 
   <depend>rmf_fleet_msgs</depend>
   <depend>rmf_task_msgs</depend>
   <depend>rmf_dispenser_msgs</depend>
   <depend>rmf_lift_msgs</depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rclpy</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>
