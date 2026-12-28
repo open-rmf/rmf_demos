@@ -49,10 +49,8 @@ class RobotAPI:
         self.debug = False
 
     def check_connection(self):
-        """Return True if connection to the robot API server is successful."""
-        if self.get_data() is None:
-            return False
-        return True
+        """Return True if server is reachable and all robots report status."""
+        return self.get_data() is not None
 
     def navigate(
         self,
@@ -215,15 +213,16 @@ class RobotAPI:
         try:
             response = requests.get(url, timeout=self.timeout)
             response.raise_for_status()
+            data = response.json()
             if self.debug:
-                print(f'Response: {response.json()}')
+                print(f'Response: {data}')
+            if not data['success']:
+                return None
             if robot_name is not None:
-                return RobotUpdateData(response.json()['data'])
-            else:
-                all_robots = []
-                for robot in response.json()['all_robots']:
-                    all_robots.append(RobotUpdateData(robot))
-                return all_robots
+                return RobotUpdateData(data['data'])
+            return [
+                RobotUpdateData(robot) for robot in data['data']['all_robots']
+            ]
         except requests.exceptions.HTTPError as http_err:
             print(f'HTTP error for {robot_name} in get_data: {http_err}')
         except Exception as err:
