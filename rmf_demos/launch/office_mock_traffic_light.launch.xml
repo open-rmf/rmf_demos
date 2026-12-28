@@ -2,12 +2,14 @@
 
 <launch>
   <arg name="use_sim_time" default="false"/>
+  <arg name="headless" default="false" description="do not launch rviz; launch gazebo in headless mode"/>
 
   <!-- Common launch -->
   <include file="$(find-pkg-share rmf_demos)/common.launch.xml">
     <arg name="use_sim_time" value="$(var use_sim_time)"/>
     <arg name="viz_config_file" value ="$(find-pkg-share rmf_demos)/include/office/office.rviz"/>
     <arg name="config_file" value="$(find-pkg-share rmf_demos_maps)/office/office.building.yaml"/>
+    <arg name="headless" value="$(var headless)"/>
   </include>
 
   <group>

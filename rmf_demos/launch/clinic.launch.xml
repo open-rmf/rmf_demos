@@ -2,12 +2,14 @@
 
 <launch>
   <arg name="use_sim_time" default="false"/>
+  <arg name="headless" default="false" description="do not launch rviz; launch gazebo in headless mode"/>
 
   <!-- Common launch -->
   <include file="$(find-pkg-share rmf_demos)/common.launch.xml">
     <arg name="use_sim_time" value="true"/>
     <arg name="viz_config_file" value ="$(find-pkg-share rmf_demos)/include/clinic/clinic.rviz"/>
     <arg name="config_file" value="$(find-pkg-share rmf_demos_maps)/clinic/clinic.building.yaml"/>
+    <arg name="headless" value="$(var headless)"/>
   </include>
 
   <!-- DeliveryRobot fleet adapter -->

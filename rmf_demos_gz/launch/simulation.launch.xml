@@ -5,6 +5,7 @@
   <arg name="map_name" description="Name of the rmf_demos map to simulate" />
   <arg name="use_crowdsim" default='0'/>
   <arg name="sim_update_rate" default='100'/>
+  <arg name="headless" default="false" description="Run gazebo in headless mode"/>
 
   <let name="world_path" value="$(find-pkg-share $(var map_package))/maps/$(var map_name)/$(var map_name).world" />
   <let name="model_path" value="$(find-pkg-share $(var map_package))/maps/$(var map_name)/models" />
@@ -18,7 +19,7 @@
 
   <!-- TODO(luca) Remove the manual concatenation of GZ_SIM_RESOURCE_PATH and just use environment hooks -->
   <group>
-    <set_env name="GZ_SIM_RESOURCE_PATH" value="$(env GZ_SIM_RESOURCE_PATH):$(var model_path)" />
+    <append_env name="GZ_SIM_RESOURCE_PATH" value="$(var model_path)" />
     <set_env name="MENGE_RESOURCE_PATH" value="$(var menge_resource_path)"/>
     <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
       <arg name="gz_args" value="$(var gz_headless) -r -v 3 $(var world_path) -z $(var sim_update_rate)"/>
