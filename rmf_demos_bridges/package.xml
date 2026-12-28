@@ -7,17 +7,20 @@
   <maintainer email="yadunund@openrobotics.org">Yadunund</maintainer>
   <license>Apache 2.0</license>
 
-  <export>
-    <build_type>ament_python</build_type>
-  </export>
-
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rosidl_runtime_py</exec_depend>
   <exec_depend>rmf_fleet_msgs</exec_depend>
   <exec_depend>rmf_traffic_msgs</exec_depend>
   <exec_depend>rmf_building_map_tools</exec_depend>
   <exec_depend>rmf_site_map_msgs</exec_depend>
-  <exec_depend>python3-paho-mqtt</exec_depend>
-  <exec_depend>python3-yaml</exec_depend>
-  <exec_depend>python3-pyproj</exec_depend>
+  <exec_depend>python3-flask</exec_depend>
+  <exec_depend>python3-flask-cors</exec_depend>
   <exec_depend>python3-flask-socketio</exec_depend>
+  <exec_depend>python3-paho-mqtt</exec_depend>
+  <exec_depend>python3-pyproj</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
 
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
 </package>
