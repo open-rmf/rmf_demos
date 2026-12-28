@@ -10,6 +10,7 @@
   <include file="$(find-pkg-share rmf_demos)/battle_royale.launch.xml">
     <arg name="use_traffic_light" value="$(var use_traffic_light)"/>
     <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    <arg name="headless" value="$(var headless)"/>
   </include>
 
   <!-- Simulation launch -->

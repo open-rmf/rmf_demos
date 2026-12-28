@@ -2,6 +2,7 @@
 
 <launch>
   <arg name="use_sim_time" default="false"/>
+  <arg name="headless" default="false" description="do not launch rviz; launch gazebo in headless mode"/>
   <arg name="failover_mode" default="false"/>
 
   <!-- Common launch -->
@@ -9,6 +10,7 @@
     <arg name="use_sim_time" value="$(var use_sim_time)"/>
     <arg name="viz_config_file" value ="$(find-pkg-share rmf_demos)/include/campus/campus.rviz"/>
     <arg name="config_file" value="$(find-pkg-share rmf_demos_maps)/campus/campus.building.yaml"/>
+    <arg name="headless" value="$(var headless)"/>
   </include>
 
   <group>
