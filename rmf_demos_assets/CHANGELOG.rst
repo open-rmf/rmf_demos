@@ -2,6 +2,9 @@
 Changelog for package rmf_demos_assets
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.11.1 (2026-12-11)
+-------------------
+
 2.11.0 (2026-11-13)
 -------------------
 * bump cmake version (`#366 <https://github.com/open-rmf/rmf_demos/issues/366>`_)

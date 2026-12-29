@@ -2,6 +2,16 @@
 Changelog for package rmf_demos_tasks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.11.1 (2026-12-11)
+-------------------
+* fix(rmf_demos_tasks): modernize request_lift CLI with argparse, proper exit codes, and clean ROS shutdown (`#381 <https://github.com/open-rmf/rmf_demos/issues/381>`_)
+* fix(rmf_demos_tasks): improve get_robot_location CLI validation and lifecycle (`#405 <https://github.com/open-rmf/rmf_demos/issues/405>`_)
+* docs: add documentation for chart_lab world and dispatch_zone task (`#373 <https://github.com/open-rmf/rmf_demos/issues/373>`_)
+* fix(rmf_demos_tasks): improve TaskObserver CLI validation and lifecycle (`#391 <https://github.com/open-rmf/rmf_demos/issues/391>`_)
+* fix(rmf_demos_tasks): improve emergency_signal CLI with validation, options and clean shutdown (`#385 <https://github.com/open-rmf/rmf_demos/issues/385>`_)
+* Share task API boilerplate across rmf_demos_tasks scripts (`#386 <https://github.com/open-rmf/rmf_demos/issues/386>`_)
+* Contributors: Aaron Chong, Muskan Kumari, yadunund
+
 2.11.0 (2026-11-13)
 -------------------
 * fix(rmf_demos_tasks): handle invalid waypoint exit code and shutdown on timeout (`#378 <https://github.com/open-rmf/rmf_demos/issues/378>`_)
