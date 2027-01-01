@@ -16,6 +16,8 @@
 
 from unittest.mock import MagicMock
 from unittest.mock import patch
+from urllib.parse import parse_qs
+from urllib.parse import urlsplit
 
 import pytest
 import requests
@@ -220,3 +222,22 @@ def test_start_activity_results(client_api, payload, status_error, expected):
     ):
         result = client_api.start_activity('tinyRobot1', 1, 'dock', 'dock_a')
         assert result == expected
+
+
+@pytest.mark.parametrize('method, args', [
+    ('get_data', ()),
+    ('navigate', (1, [0, 0, 0], 'L1')),
+    ('start_activity', (1, 'clean', 'zone')),
+    ('stop', (1, 2)),
+    ('toggle_teleop', (True,)),
+    ('toggle_attach', (True, 1)),
+])
+def test_robot_name_round_trip(client_api, method, args):
+    """Preserve URL delimiters in robot names across all endpoints."""
+    with patch('requests.Session.send', return_value=_mock_response(
+        {'success': False}
+    )) as send:
+        getattr(client_api, method)('cart+1 & #2', *args)
+
+    url = send.call_args.args[0].url
+    assert parse_qs(urlsplit(url).query)['robot_name'] == ['cart+1 & #2']
