@@ -22,6 +22,7 @@ you will need to make http request calls to the appropriate endpoints within
 these functions.
 """
 import enum
+from urllib.parse import urlencode
 
 import requests
 
@@ -48,6 +49,10 @@ class RobotAPI:
         self.timeout = 5.0
         self.debug = False
 
+    def _robot_url(self, endpoint, robot_name, **params):
+        query = urlencode({'robot_name': robot_name, **params})
+        return f'{self.prefix}/open-rmf/rmf_demos_fm/{endpoint}?{query}'
+
     def check_connection(self):
         """Return True if server is reachable and all robots report status."""
         return self.get_data() is not None
@@ -68,11 +73,7 @@ class RobotAPI:
         else False.
         """
         assert len(pose) > 2
-        url = (
-            self.prefix
-            + f'/open-rmf/rmf_demos_fm/navigate?robot_name={robot_name}'
-            f'&cmd_id={cmd_id}'
-        )
+        url = self._robot_url('navigate', robot_name, cmd_id=cmd_id)
         data = {}  # data fields: task, map_name, destination{}, data{}
         data['map_name'] = map_name
         data['destination'] = {'x': pose[0], 'y': pose[1], 'yaw': pose[2]}
@@ -99,11 +100,7 @@ class RobotAPI:
         For example, load/unload a cart for Deliverybot
         or begin cleaning a zone for a cleaning robot.
         """
-        url = (
-            self.prefix
-            + f'/open-rmf/rmf_demos_fm/start_activity?robot_name={robot_name}'
-            f'&cmd_id={cmd_id}'
-        )
+        url = self._robot_url('start_activity', robot_name, cmd_id=cmd_id)
         # data fields: task, map_name, destination{}, data{}
         data = {'activity': activity, 'label': label}
         try:
@@ -132,11 +129,9 @@ class RobotAPI:
 
         Return True if robot has successfully stopped. Else False
         """
-        url = (
-            self.prefix
-            + f'/open-rmf/rmf_demos_fm/stop_robot?robot_name={robot_name}'
-            f'&running_cmd_id={running_cmd_id}'
-            f'&stop_cmd_id={stop_cmd_id}'
+        url = self._robot_url(
+            'stop_robot', robot_name,
+            running_cmd_id=running_cmd_id, stop_cmd_id=stop_cmd_id,
         )
         try:
             response = requests.get(url, timeout=self.timeout)
@@ -156,10 +151,7 @@ class RobotAPI:
 
         Return True if the toggle request is successful
         """
-        url = (
-            self.prefix
-            + f'/open-rmf/rmf_demos_fm/toggle_teleop?robot_name={robot_name}'
-        )
+        url = self._robot_url('toggle_teleop', robot_name)
         data = {'toggle': toggle}
         try:
             response = requests.post(url, timeout=self.timeout, json=data)
@@ -179,11 +171,7 @@ class RobotAPI:
 
         Return True if the attach request is successful
         """
-        url = (
-            self.prefix
-            + f'/open-rmf/rmf_demos_fm/toggle_attach?robot_name={robot_name}'
-            f'&cmd_id={cmd_id}'
-        )
+        url = self._robot_url('toggle_attach', robot_name, cmd_id=cmd_id)
         data = {'toggle': attach}
         try:
             response = requests.post(url, timeout=self.timeout, json=data)
@@ -206,10 +194,7 @@ class RobotAPI:
         if robot_name is None:
             url = self.prefix + '/open-rmf/rmf_demos_fm/status'
         else:
-            url = (
-                self.prefix
-                + f'/open-rmf/rmf_demos_fm/status?robot_name={robot_name}'
-            )
+            url = self._robot_url('status', robot_name)
         try:
             response = requests.get(url, timeout=self.timeout)
             response.raise_for_status()
