@@ -24,7 +24,6 @@ import time
 from typing import Optional
 
 from fastapi import FastAPI
-import numpy as np
 import portpicker
 from pydantic import BaseModel
 from pyproj import Transformer
@@ -70,6 +69,11 @@ class Response(BaseModel):
 # ------------------------------------------------------------------------------
 # Fleet Manager
 # ------------------------------------------------------------------------------
+def angular_distance(start, goal):
+    """Return the shortest unsigned angle between two headings in radians."""
+    return abs(math.remainder(goal - start, math.tau))
+
+
 class State:
 
     def __init__(self, state: RobotState = None, destination: Location = None):
@@ -262,7 +266,7 @@ class FleetManager(Node):
             duration = int(
                 disp / self.vehicle_traits.linear.nominal_velocity
             ) + int(
-                abs(abs(cur_yaw) - abs(target_yaw))
+                angular_distance(cur_yaw, target_yaw)
                 / self.vehicle_traits.rotational.nominal_velocity
             )
             t.sec = t.sec + duration
@@ -503,11 +507,7 @@ class FleetManager(Node):
             dist_to_target = self.disp(
                 position, [destination.x, destination.y]
             )
-            ori_delta = abs(abs(angle) - abs(destination.yaw))
-            if ori_delta > np.pi:
-                ori_delta = ori_delta - (2 * np.pi)
-            if ori_delta < -np.pi:
-                ori_delta = (2 * np.pi) + ori_delta
+            ori_delta = angular_distance(angle, destination.yaw)
             duration = (
                 dist_to_target / self.vehicle_traits.linear.nominal_velocity
                 + ori_delta / self.vehicle_traits.rotational.nominal_velocity
