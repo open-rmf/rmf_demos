@@ -60,7 +60,11 @@ def read_json_object(path, what='input json file'):
     """Load a json object that must have a category and a description."""
     with open(path) as f:
         contents = json.load(f)
-    if 'category' not in contents or 'description' not in contents:
+    if (
+        not isinstance(contents, dict)
+        or 'category' not in contents
+        or 'description' not in contents
+    ):
         raise RuntimeError(
             f'The {what} {path} must have an object that contains both a '
             '"category" and a "description" field.'
